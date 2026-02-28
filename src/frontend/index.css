@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fonts ─────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans-Variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Hirenives brand — Navy + Gold on light bg */
+    --background: 0.98 0.004 220;
+    --foreground: 0.18 0.025 240;
+
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.025 240;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.025 240;
+
+    /* Navy blue primary */
+    --primary: 0.28 0.072 248;
+    --primary-foreground: 0.98 0.004 220;
+
+    /* Gold accent */
+    --accent: 0.72 0.12 80;
+    --accent-foreground: 0.15 0.04 245;
+
+    --secondary: 0.93 0.012 230;
+    --secondary-foreground: 0.28 0.072 248;
+
+    --muted: 0.93 0.01 220;
+    --muted-foreground: 0.52 0.03 240;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.015 230;
+    --input: 0.88 0.015 230;
+    --ring: 0.28 0.072 248;
+
+    --chart-1: 0.28 0.072 248;
+    --chart-2: 0.72 0.12 80;
+    --chart-3: 0.55 0.15 200;
+    --chart-4: 0.65 0.18 145;
+    --chart-5: 0.62 0.2 30;
+
+    --sidebar: 0.22 0.055 248;
+    --sidebar-foreground: 0.95 0.008 220;
+    --sidebar-primary: 0.72 0.12 80;
+    --sidebar-primary-foreground: 0.15 0.04 245;
+    --sidebar-accent: 0.30 0.065 248;
+    --sidebar-accent-foreground: 0.95 0.008 220;
+    --sidebar-border: 0.32 0.06 248;
+    --sidebar-ring: 0.72 0.12 80;
+
+    /* Custom brand tokens */
+    --navy: 0.26 0.075 248;
+    --navy-dark: 0.18 0.065 248;
+    --navy-light: 0.38 0.065 248;
+    --gold: 0.72 0.12 80;
+    --gold-light: 0.82 0.10 85;
+    --gold-dark: 0.60 0.13 75;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-feature-settings: "cv01", "cv02", "cv03";
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+  }
+}
+
+/* ─── Custom utilities ───────────────────────────────────────── */
+@layer utilities {
+  .text-navy {
+    color: oklch(var(--navy));
+  }
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+  .bg-navy {
+    background-color: oklch(var(--navy));
+  }
+  .bg-navy-dark {
+    background-color: oklch(var(--navy-dark));
+  }
+  .bg-navy-light {
+    background-color: oklch(var(--navy-light));
+  }
+  .bg-gold {
+    background-color: oklch(var(--gold));
+  }
+  .border-gold {
+    border-color: oklch(var(--gold));
+  }
+  .border-navy {
+    border-color: oklch(var(--navy));
+  }
+  .ring-gold {
+    --tw-ring-color: oklch(var(--gold));
+  }
+
+  .btn-gold {
+    @apply bg-gold text-[oklch(0.15_0.04_245)] font-semibold hover:opacity-90 transition-opacity;
+  }
+
+  .gradient-navy {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--navy-dark)) 0%,
+      oklch(var(--navy)) 60%,
+      oklch(var(--navy-light)) 100%
+    );
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+}
